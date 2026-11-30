@@ -11,7 +11,7 @@ from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from db.models import PromptCache
-from .embeddings import get_embedding, hash_prompt
+from .embeddings import get_embedding, hash_prompt, hash_system_prompt
 
 # Minimum cosine similarity for a cache hit
 SIMILARITY_THRESHOLD = 0.92
@@ -44,7 +44,8 @@ async def check_cache(
             "tokens_saved": cached.tokens_used,
         }
 
-    # 2. Semantic similarity (requires embeddings)
+    # 2. Semantic similarity (requires embeddings), only among answers to the
+    #    same system prompt so one prompt can't return another prompt's answer
     embedding = await get_embedding(user_message)
     if embedding is not None:
         # pgvector cosine similarity search
@@ -52,15 +53,17 @@ async def check_cache(
         result = await session.execute(
             text("""
                 SELECT id, response_text, model, tokens_used,
-                       1 - (embedding <=> :embedding::vector) as similarity
+                       1 - (embedding <=> CAST(:embedding AS vector)) as similarity
                 FROM prompt_cache
                 WHERE embedding IS NOT NULL
-                  AND 1 - (embedding <=> :embedding::vector) > :threshold
-                ORDER BY embedding <=> :embedding::vector
+                  AND system_hash = :system_hash
+                  AND 1 - (embedding <=> CAST(:embedding AS vector)) > :threshold
+                ORDER BY embedding <=> CAST(:embedding AS vector)
                 LIMIT 1
             """),
             {
                 "embedding": embedding_str,
+                "system_hash": hash_system_prompt(system_prompt),
                 "threshold": SIMILARITY_THRESHOLD,
             },
         )
@@ -102,6 +105,7 @@ async def store_in_cache(
     entry = PromptCache(
         id=uuid.uuid4(),
         prompt_hash=prompt_hash,
+        system_hash=hash_system_prompt(system_prompt),
         prompt_text=user_message[:2000],  # Truncate for storage
         response_text=response_text,
         model=model,
@@ -113,7 +117,7 @@ async def store_in_cache(
         session.add(entry)
         await session.flush()
         await session.execute(
-            text("UPDATE prompt_cache SET embedding = :emb::vector WHERE id = :id"),
+            text("UPDATE prompt_cache SET embedding = CAST(:emb AS vector) WHERE id = :id"),
             {"emb": str(embedding), "id": entry.id},
         )
     else:

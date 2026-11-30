@@ -85,6 +85,9 @@ class ClaudeRequest(BaseModel):
     systemPrompt: str
     userMessage: str
     maxTokens: int = 16000
+    # False skips the response cache entirely (nothing is looked up or stored),
+    # for requests whose input shouldn't be kept, such as interview notes
+    cache: bool = True
 
 
 class ClaudeResponse(BaseModel):
@@ -208,11 +211,12 @@ async def claude_messages(
     try:
         # Check cache first; caching is optional, so a database problem is a miss
         from services.cache import check_cache, store_in_cache
-        try:
-            cached = await check_cache(db, request.systemPrompt, request.userMessage)
-        except Exception:
-            cached = None
-            await db.rollback()
+        cached = None
+        if request.cache:
+            try:
+                cached = await check_cache(db, request.systemPrompt, request.userMessage)
+            except Exception:
+                await db.rollback()
         if cached:
             return ClaudeResponse(
                 text=cached["text"],
@@ -242,17 +246,18 @@ async def claude_messages(
         tokens_used = message.usage.input_tokens + message.usage.output_tokens
 
         # Store in cache (fire and forget)
-        try:
-            await store_in_cache(
-                db,
-                request.systemPrompt,
-                request.userMessage,
-                response_text,
-                DEFAULT_MODEL,
-                tokens_used,
-            )
-        except Exception:
-            pass  # Cache storage failure is non-critical
+        if request.cache:
+            try:
+                await store_in_cache(
+                    db,
+                    request.systemPrompt,
+                    request.userMessage,
+                    response_text,
+                    DEFAULT_MODEL,
+                    tokens_used,
+                )
+            except Exception:
+                pass  # Cache storage failure is non-critical
 
         return ClaudeResponse(
             text=response_text,

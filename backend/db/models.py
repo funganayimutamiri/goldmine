@@ -146,6 +146,8 @@ class PromptCache(Base):
         UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
     )
     prompt_hash: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    # sha256 of the system prompt; similarity matches only within the same prompt
+    system_hash: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
     prompt_text: Mapped[str] = mapped_column(Text, nullable=False)
     embedding = mapped_column(Vector(1536))  # OpenAI text-embedding-3-small dimension
     response_text: Mapped[str] = mapped_column(Text, nullable=False)
@@ -157,6 +159,7 @@ class PromptCache(Base):
 
     __table_args__ = (
         Index("ix_prompt_cache_hash", "prompt_hash"),
+        Index("ix_prompt_cache_system_hash", "system_hash"),
     )
 
 

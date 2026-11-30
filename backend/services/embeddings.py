@@ -37,3 +37,8 @@ def hash_prompt(system_prompt: str, user_message: str) -> str:
     """Create a deterministic hash of a prompt for exact-match lookup."""
     combined = f"{system_prompt}|||{user_message}"
     return hashlib.sha256(combined.encode()).hexdigest()
+
+
+def hash_system_prompt(system_prompt: str) -> str:
+    """Hash of the system prompt alone, so similarity matches stay within one prompt."""
+    return hashlib.sha256(system_prompt.encode()).hexdigest()
