@@ -1,4 +1,6 @@
-import { useWizardStore } from '../../../stores/wizardStore'
+import { Link } from 'react-router-dom'
+import { useJourneyStore } from '../../../stores/journeyStore'
+import { stagePath } from '../../../journey/stages'
 import { CopyButton } from '../../shared/CopyButton'
 import { EXAMPLE_RESEARCH_MARKET, EXAMPLE_RESEARCH_NOTES } from '../../../data/exampleResearch'
 import { ExternalLink, FlaskConical } from 'lucide-react'
@@ -26,9 +28,9 @@ const LOOK_FOR = [
 ]
 
 export function DataGatheringStep() {
-  const selectedMarket = useWizardStore((s) => s.selectedMarket)
-  const researchNotes = useWizardStore((s) => s.researchNotes)
-  const setResearchNotes = useWizardStore((s) => s.setResearchNotes)
+  const selectedMarket = useJourneyStore((s) => s.selectedMarket)
+  const researchNotes = useJourneyStore((s) => s.researchNotes)
+  const setResearchNotes = useJourneyStore((s) => s.setResearchNotes)
 
   const q = encodeURIComponent(selectedMarket)
   const discussionQuery = `"${selectedMarket}" (${SIGNALS.map((s) => `"${s}"`).join(' OR ')})`
@@ -62,15 +64,10 @@ export function DataGatheringStep() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">
-          Step 3: Data Gathering
-        </h2>
-        <p className="text-gray-600 mb-6">
-          Find out what problems people have with {selectedMarket || 'your market'}, in their own
-          words. Spend 30 to 60 minutes across a few of the places below, then add your notes.
-        </p>
-      </div>
+      <p className="text-gray-600">
+        Find out what problems people have with {selectedMarket || 'your market'}, in their own
+        words. Spend 30 to 60 minutes across a few of the places below, then add your notes.
+      </p>
 
       <div>
         <h3 className="font-semibold text-gray-900 mb-3">Where to look</h3>
@@ -93,7 +90,10 @@ export function DataGatheringStep() {
             <p className="font-medium text-gray-900">Talk to people</p>
             <p className="text-sm text-gray-600 mt-1">
               Three to five short chats with people in this market are worth more than hours of
-              reading. Ask about the last time they hit the problem and what they did about it.
+              reading. Ask about the last time they hit the problem and what they did about it.{' '}
+              <Link to={stagePath('talk-to-customers')} className="text-indigo-600 hover:text-indigo-800 underline">
+                Get a conversation guide
+              </Link>
             </p>
           </li>
         </ul>

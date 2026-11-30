@@ -1,10 +1,11 @@
-import { Outlet, Link, useLocation } from 'react-router-dom'
-import { BarChart3, Sparkles, Menu, X, ChevronRight } from 'lucide-react'
-import { useState } from 'react'
+import { Outlet, Link, matchPath, useLocation } from 'react-router-dom'
+import { BarChart3, Map, Sparkles, Menu, X, ChevronRight } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { getStage, isStageSlug } from '../../journey/stages'
 import clsx from 'clsx'
 
 const navigation = [
-  { name: 'Wizard', href: '/', icon: Sparkles },
+  { name: 'Journey', href: '/', icon: Map },
   { name: 'API Costs', href: '/costs', icon: BarChart3 },
 ]
 
@@ -12,13 +13,28 @@ export function MainLayout() {
   const location = useLocation()
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
+  const stageSlug = matchPath('/stages/:slug', location.pathname)?.params.slug
+  const stage = isStageSlug(stageSlug) ? getStage(stageSlug) : null
+  const isActive = (href: string) =>
+    href === '/' ? location.pathname === '/' || stage !== null : location.pathname === href
+
   // Generate breadcrumbs from current path
   const getBreadcrumbs = () => {
-    const breadcrumbs: { label: string; href: string }[] = [{ label: 'Wizard', href: '/' }]
-    const page = navigation.find((item) => item.href !== '/' && item.href === location.pathname)
-    if (page) breadcrumbs.push({ label: page.name, href: page.href })
+    const breadcrumbs: { label: string; href: string }[] = [{ label: 'Journey', href: '/' }]
+    if (stage) {
+      breadcrumbs.push({ label: `Stage ${stage.number}: ${stage.title}`, href: location.pathname })
+    } else {
+      const page = navigation.find((item) => item.href !== '/' && item.href === location.pathname)
+      if (page) breadcrumbs.push({ label: page.name, href: page.href })
+    }
     return breadcrumbs
   }
+
+  // Each page should start at the top, not where the previous one was scrolled to
+  const mainRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    mainRef.current?.scrollTo(0, 0)
+  }, [location.pathname])
 
   const breadcrumbs = getBreadcrumbs()
 
@@ -27,7 +43,7 @@ export function MainLayout() {
       {/* Mobile sidebar backdrop */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-gray-600 bg-opacity-75 lg:hidden"
+          className="fixed inset-0 z-40 bg-gray-600/75 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -58,7 +74,7 @@ export function MainLayout() {
         {/* Navigation */}
         <nav className="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
           {navigation.map((item) => {
-            const isActive = location.pathname === item.href
+            const active = isActive(item.href)
             const Icon = item.icon
 
             return (
@@ -67,7 +83,7 @@ export function MainLayout() {
                 to={item.href}
                 className={clsx(
                   'flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors',
-                  isActive
+                  active
                     ? 'bg-orange-50 text-orange-600'
                     : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
                 )}
@@ -84,7 +100,7 @@ export function MainLayout() {
         <div className="p-4 border-t border-gray-200">
           <div className="px-3 py-2 text-xs text-gray-500">
             <p className="font-semibold">Goldmine</p>
-            <p className="mt-1">Market research to business idea</p>
+            <p className="mt-1">Start your business, step by step</p>
           </div>
         </div>
       </div>
@@ -111,7 +127,7 @@ export function MainLayout() {
         </header>
 
         {/* Page content */}
-        <main className="flex-1 overflow-y-auto bg-gray-50">
+        <main ref={mainRef} className="flex-1 overflow-y-auto bg-gray-50">
           {/* Breadcrumbs */}
           {breadcrumbs.length > 1 && (
             <div className="bg-white border-b border-gray-200">

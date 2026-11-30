@@ -1,4 +1,4 @@
-"""AI prompts for pipeline nodes (Python-native copy of src/lib/prompts.ts)."""
+"""AI prompts for pipeline nodes (Python copy of the first four prompts in src/lib/prompts.ts)."""
 
 MARKET_EXPANDER_PROMPT = """Your job is to map out business opportunities as a tree. The tree has three roots: Health, Wealth and Relationships. Beneath each root, branch into progressively narrower levels: category, subcategory, niche and finally sub-niche.
 

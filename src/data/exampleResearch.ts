@@ -1,4 +1,4 @@
-// Made-up research notes for trying the wizard without real data.
+// Made-up research notes for trying Goldmine without real data.
 // Every note is invented; none is copied from a real post or person.
 
 export const EXAMPLE_RESEARCH_MARKET = 'Meal planning for busy parents'

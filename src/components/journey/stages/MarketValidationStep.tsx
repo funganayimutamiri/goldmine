@@ -1,4 +1,4 @@
-import { useWizardStore } from '../../../stores/wizardStore'
+import { useJourneyStore } from '../../../stores/journeyStore'
 import { ExternalLink } from 'lucide-react'
 
 const BIPC_URL = 'https://www.bl.uk/bipc/market-information'
@@ -12,10 +12,10 @@ const GOOD_SIGNS = [
 ]
 
 export function MarketValidationStep() {
-  const selectedMarket = useWizardStore((s) => s.selectedMarket)
-  const validationNotes = useWizardStore((s) => s.validationNotes)
-  const isValidMarket = useWizardStore((s) => s.isValidMarket)
-  const updateValidation = useWizardStore((s) => s.updateValidation)
+  const selectedMarket = useJourneyStore((s) => s.selectedMarket)
+  const validationNotes = useJourneyStore((s) => s.validationNotes)
+  const isValidMarket = useJourneyStore((s) => s.isValidMarket)
+  const updateValidation = useJourneyStore((s) => s.updateValidation)
 
   const q = encodeURIComponent(selectedMarket)
   const checks = [
@@ -48,15 +48,10 @@ export function MarketValidationStep() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">
-          Step 2: Market Validation
-        </h2>
-        <p className="text-gray-600 mb-6">
-          Before you dig deeper, check that enough people want this. These free checks take
-          about 15 minutes.
-        </p>
-      </div>
+      <p className="text-gray-600">
+        Before you dig deeper, check that enough people want this. These free checks take about 15
+        minutes.
+      </p>
 
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
         <h3 className="font-semibold text-gray-900 mb-1">Your selected market</h3>

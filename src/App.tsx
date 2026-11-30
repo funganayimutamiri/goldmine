@@ -2,9 +2,10 @@ import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { ToastContainer } from './components/ui/ToastContainer'
-import { GoldMiningWizard } from './components/wizard/GoldMiningWizard'
 import { MainLayout } from './components/layout/MainLayout'
 import { CostDashboard } from './pages/CostDashboard'
+import { JourneyPage } from './pages/JourneyPage'
+import { StagePage } from './pages/StagePage'
 import { LoginPage } from './pages/LoginPage'
 import { AuthCallback } from './pages/AuthCallback'
 import { ProtectedRoute } from './components/auth/ProtectedRoute'
@@ -26,17 +27,7 @@ function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/auth/callback" element={<AuthCallback />} />
 
-            {/* Protected: Wizard Route (original flow) */}
-            <Route
-              path="/"
-              element={
-                <ProtectedRoute>
-                  <GoldMiningWizard />
-                </ProtectedRoute>
-              }
-            />
-
-            {/* Protected: pages with the sidebar layout */}
+            {/* Protected: everything else uses the sidebar layout */}
             <Route
               element={
                 <ProtectedRoute>
@@ -44,6 +35,8 @@ function App() {
                 </ProtectedRoute>
               }
             >
+              <Route path="/" element={<JourneyPage />} />
+              <Route path="/stages/:slug" element={<StagePage />} />
               <Route path="/costs" element={<CostDashboard />} />
             </Route>
           </Routes>

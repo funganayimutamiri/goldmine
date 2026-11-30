@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useWizardStore } from '../../../stores/wizardStore'
+import { useJourneyStore } from '../../../stores/journeyStore'
 import { QuickSelect } from '../../market-browser/QuickSelect'
 import { MarketSearch } from '../../market-browser/MarketSearch'
 import { MarketMindMap } from '../../market-browser/MarketMindMap'
@@ -9,7 +9,8 @@ import type { Market } from '../../../types'
 type BrowseMode = 'quick' | 'search' | 'mindmap'
 
 export function MarketExplorationStep() {
-  const setSelectedMarket = useWizardStore((s) => s.setSelectedMarket)
+  const selectedMarket = useJourneyStore((s) => s.selectedMarket)
+  const setSelectedMarket = useJourneyStore((s) => s.setSelectedMarket)
   const [browseMode, setBrowseMode] = useState<BrowseMode>('quick')
   const [selectedPath, setSelectedPath] = useState<Market[]>([])
   const [selectedMarketData, setSelectedMarketData] = useState<Market | null>(null)
@@ -22,16 +23,19 @@ export function MarketExplorationStep() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">
-          Step 1: Market Exploration
-        </h2>
-        <p className="text-gray-600 mb-6">
-          Browse our comprehensive market directory with 150+ curated niches across Health, Wealth,
-          and Relationships. Choose how you want to explore.
-        </p>
-      </div>
+      <p className="text-gray-600">
+        Browse 150+ niches across Health, Wealth and Relationships and pick one to explore. You can
+        change it at any time.
+      </p>
+
+      {/* Market chosen earlier (or typed in when starting with an idea) */}
+      {selectedMarket && !selectedMarketData && (
+        <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+          <h4 className="text-sm font-semibold text-gray-700 mb-1">Your current market</h4>
+          <p className="text-lg text-indigo-600 font-medium">{selectedMarket}</p>
+          <p className="text-sm text-gray-600 mt-1">Pick another below to change it.</p>
+        </div>
+      )}
 
       {/* Browse Mode Tabs */}
       <div className="border-b border-gray-200">

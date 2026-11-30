@@ -1,7 +1,5 @@
 // Core types for Goldmine
 
-import type { LucideIcon } from 'lucide-react'
-
 export interface MarketMetadata {
   searchVolumeTier: 'low' | 'medium' | 'high'
   competition: 'low' | 'medium' | 'high'
@@ -23,16 +21,12 @@ export interface MarketData {
   markets: Market[]
 }
 
-export interface WizardStep {
-  id: number
-  name: string
-  icon: LucideIcon
-}
-
 export interface ClaudeRequest {
   systemPrompt: string
   userMessage: string
   maxTokens?: number
+  // false skips the server's response cache (used for anything with personal notes)
+  cache?: boolean
 }
 
 export interface ClaudeResponse {

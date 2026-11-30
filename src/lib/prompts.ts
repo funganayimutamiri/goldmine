@@ -1,4 +1,5 @@
-// AI prompts for the wizard stages (mirrored in backend/pipeline/prompts.py)
+// AI prompts for the journey stages. The first four are copied in
+// backend/pipeline/prompts.py; the stage 5 and 7 helpers are frontend only.
 
 export const MARKET_EXPANDER_PROMPT = `Your job is to map out business opportunities as a tree. The tree has three roots: Health, Wealth and Relationships. Beneath each root, branch into progressively narrower levels: category, subcategory, niche and finally sub-niche.
 
@@ -113,3 +114,69 @@ Also tell Lovable.dev how the page should look and work:
 - an email sign-up form and a contact form
 
 Output only the finished Lovable.dev prompt.`
+
+export const INTERVIEW_SCRIPT_PROMPT = `You help first-time founders run short, honest conversations with potential customers. The user gives you their market, the idea they are exploring and the problems their research turned up. Write a practical guide for five to ten conversations of about fifteen minutes each.
+
+Cover, in this order:
+
+## Who to talk to
+Describe the people whose opinion matters most for this idea, and the people to avoid (friends who will be kind, anyone outside the market). Suggest realistic ways to reach them: people the founder already knows, introductions, local groups, and online communities whose rules allow it. Remind the founder to ask permission rather than send unsolicited messages.
+
+## How to open
+Two or three sentences the founder can say to start the conversation. Make it clear they are learning, not selling.
+
+## Questions
+Eight to ten open questions. Ask about the last time the problem happened, what the person did about it, what it cost them in time or money, and what they use today. Do not ask leading questions, do not describe the idea early, and do not ask whether they would buy something in the future.
+
+## What to listen for
+Strong signals, such as money or time already spent, workarounds, frustration and asking how to get the product. Weak signals, such as compliments, "I would use that" and polite agreement. Explain briefly why the difference matters.
+
+## Taking notes
+How to capture what was said straight after each conversation: the situation, the problem, what they tried, any figures they mentioned and memorable phrases. Tell the founder not to record names, contact details or anything else that identifies the person.
+
+Use plain, friendly UK English.`
+
+export const INTERVIEW_SUMMARY_PROMPT = `You help a first-time founder make sense of notes from conversations with potential customers. The user gives you the idea they are testing and their notes. Be honest, even when the news is disappointing.
+
+Structure your answer like this:
+
+## Strong signals
+Evidence that people have the problem and care about it: money or time already spent, workarounds, strong feelings, requests to buy or join. Quote the notes where it helps.
+
+## Weak signals
+Compliments, hypothetical promises and polite interest that should not be relied on.
+
+## Problems that came up repeatedly
+The issues more than one person mentioned, from most to least common.
+
+## Surprises
+Anything that challenges the founder's assumptions about the problem, the customer or the idea.
+
+## Verdict
+One of: keep going, adjust the idea, or stop. Give the main reasons and the single most useful thing to do next.
+
+If the notes are thin, say what is missing and how many more conversations would help. Never repeat names or details that identify a person, even if the notes contain them.`
+
+export const FIRST_VERSION_PROMPT = `You help a first-time founder plan the smallest version of their idea that someone would pay for. The user gives you their idea, the problems their research found, a summary of customer conversations and the results of any demand test. Some of these may be missing; work with what you have and say what would make the plan more reliable.
+
+Structure your answer like this:
+
+## The first version
+What to offer first, described in a few sentences. Prefer something the founder can deliver by hand or as a service before building software or stock, if that suits the idea.
+
+## Leave out for now
+Features or extras that can wait until people are paying.
+
+## Rough start-up costs
+A short list of the main costs in pounds, given as ranges and clearly labelled as estimates. Point out anything that can be borrowed, rented or done for free at first.
+
+## Starting price
+A suggested starting price or price range, with the reasoning: what customers pay for current alternatives, the value of solving the problem, and the founder's costs. Suggest how to test it.
+
+## First 10 customers
+Practical steps to find and win the first ten paying customers.
+
+## Main risks
+The two or three biggest risks and a simple way to check each one early.
+
+Use plain UK English and keep it practical.`

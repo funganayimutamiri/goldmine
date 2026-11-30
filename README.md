@@ -1,19 +1,26 @@
 # Goldmine
 
-A guided way to research and test a small-business idea: pick a market, check demand, gather what real customers say, turn their problems into business ideas, and generate a landing page brief.
+A step-by-step guide for starting a small business in the UK: find an idea, check demand, learn what real customers say, test cheaply, plan a first version, set up properly and find support and funding.
 
 Goldmine does not fetch or scrape third-party data. It shows you where to look and what to look for, and analyses the notes you bring back. A built-in set of made-up example notes lets you try the whole flow without any real data.
 
-## Features
+## The journey
 
-- **Market exploration** – expands a market into sub-niches and browsable mind maps
-- **Market validation** – guided demand checks with free tools (Google Trends, search ads, Amazon, forums, free library market reports)
-- **Customer research** – where to look (forums, reviews, conversations) and what to look for, with your notes collected in one place
-- **Pain point analysis** – extracts customer problems from your research notes
-- **Business idea generation** – applies strategic frameworks to the extracted pain points
-- **Landing page brief** – produces a Before-After-Bridge landing page prompt
-- **Cost dashboard** – Claude API spend by model and cache savings
-- **Pipeline runner** – the research flow as a resumable DAG with live progress over SSE
+A home page shows nine stages as a checklist. People start wherever fits them (no idea yet, an idea, or research already done) and can open any stage at any time.
+
+1. **Find an idea** – browse 150+ niches across Health, Wealth and Relationships, as lists, search or a mind map
+2. **Check demand** – guided checks with free tools (Google Trends, search ads, Amazon, forums, free library market reports)
+3. **Research customers** – where to look and what to look for, with your notes collected in one place
+4. **Shape your idea** – extract pain points from your notes, generate business ideas, or use your own idea
+5. **Talk to customers** – a tailored conversation guide, your notes, and a summary that separates real interest from politeness
+6. **Test demand cheaply** – set a target, generate a landing page prompt, pick where to share it, record what happened
+7. **Plan a first version** – the smallest sellable version, rough costs and a starting price
+8. **Set up the business** – a UK checklist (registration, tax basics, Making Tax Digital, insurance, data protection) with links to GOV.UK
+9. **Find support & funding** – hand-checked free help, grants and loans across the UK, with Sheffield and South Yorkshire in depth
+
+Stage 8 and 9 content lives in `src/data/ukSetup.ts` and `src/data/supportSchemes.ts`. Every entry has a source link, a "last checked" date and a "re-check by" date; the app flags entries past their re-check date.
+
+Also included: a **cost dashboard** (Claude API spend by model and cache savings) and a **pipeline runner** (the research flow as a resumable DAG with live progress over SSE).
 
 ## Tech stack
 
@@ -71,6 +78,8 @@ cd backend && source venv/bin/activate
 alembic upgrade head
 ```
 
+Run migrations before deploying a new backend version; deploys don't run them automatically.
+
 ## Environment variables
 
 See [`.env.example`](.env.example) (frontend) and [`backend/.env.example`](backend/.env.example) (backend) for the full list.
@@ -82,6 +91,7 @@ See [`.env.example`](.env.example) (frontend) and [`backend/.env.example`](backe
 | `npm run dev` | Start the frontend dev server |
 | `npm run build` | Type-check and build the frontend |
 | `npm run lint` | Lint the frontend |
+| `npm test` | Run the frontend unit tests |
 | `npm run preview` | Preview the production build |
 | `npm run backend` | Start the backend (expects the venv to be active) |
 
@@ -89,8 +99,10 @@ See [`.env.example`](.env.example) (frontend) and [`backend/.env.example`](backe
 
 ```
 ├── src/                  # React frontend
-│   ├── components/       # wizard, market browser, pipeline, layout, ui
-│   ├── pages/            # routed pages (login, cost dashboard)
+│   ├── components/       # journey stages, market browser, pipeline, layout, ui
+│   ├── journey/          # stage list, progress rules, saved-data migrations (plain TS, unit tested)
+│   ├── data/             # market tree, example notes, UK set-up checklist, support schemes
+│   ├── pages/            # journey, stage, login, cost dashboard
 │   ├── hooks/            # TanStack Query hooks, SSE
 │   ├── services/         # API clients
 │   ├── stores/           # Zustand stores
