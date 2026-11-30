@@ -1,0 +1,355 @@
+{
+  "markets": [
+    {
+      "id": "health",
+      "name": "Health",
+      "level": 0,
+      "color": "#10b981",
+      "icon": "Heart",
+      "children": [
+        {
+          "id": "physical-health",
+          "name": "Physical Health",
+          "level": 1,
+          "children": [
+            {
+              "id": "fitness",
+              "name": "Fitness & Exercise",
+              "level": 2,
+              "metadata": {
+                "searchVolumeTier": "high",
+                "competition": "high",
+                "trending": true
+              },
+              "children": [
+                { "id": "weight-loss", "name": "Weight Loss", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "muscle-building", "name": "Muscle Building", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "home-workouts", "name": "Home Workouts", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "crossfit", "name": "CrossFit", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "yoga", "name": "Yoga", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "pilates", "name": "Pilates", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "running", "name": "Running", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "cycling", "name": "Cycling", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } }
+              ]
+            },
+            {
+              "id": "nutrition",
+              "name": "Nutrition & Diet",
+              "level": 2,
+              "metadata": {
+                "searchVolumeTier": "high",
+                "competition": "high",
+                "trending": true
+              },
+              "children": [
+                { "id": "meal-planning", "name": "Meal Planning", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "keto-diet", "name": "Keto Diet", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "vegan-nutrition", "name": "Vegan Nutrition", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "intermittent-fasting", "name": "Intermittent Fasting", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "nutrition-for-athletes", "name": "Sports Nutrition", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "supplements", "name": "Supplements", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "gut-health", "name": "Gut Health", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium", "trending": true } }
+              ]
+            },
+            {
+              "id": "medical-conditions",
+              "name": "Medical Conditions",
+              "level": 2,
+              "children": [
+                { "id": "diabetes-management", "name": "Diabetes Management", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "chronic-pain", "name": "Chronic Pain", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "arthritis", "name": "Arthritis", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "heart-health", "name": "Heart Health", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "autoimmune-diseases", "name": "Autoimmune Diseases", "level": 3, "metadata": { "searchVolumeTier": "low", "competition": "low" } }
+              ]
+            },
+            {
+              "id": "womens-health",
+              "name": "Women's Health",
+              "level": 2,
+              "children": [
+                { "id": "pregnancy", "name": "Pregnancy", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "menopause", "name": "Menopause", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "fertility", "name": "Fertility", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "high" } },
+                { "id": "pcos", "name": "PCOS", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mental-health",
+          "name": "Mental Health",
+          "level": 1,
+          "children": [
+            {
+              "id": "stress-anxiety",
+              "name": "Stress & Anxiety",
+              "level": 2,
+              "metadata": {
+                "searchVolumeTier": "high",
+                "competition": "high",
+                "trending": true
+              },
+              "children": [
+                { "id": "stress-management", "name": "Stress Management", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "anxiety-relief", "name": "Anxiety Relief", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "meditation", "name": "Meditation", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "breathwork", "name": "Breathwork", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium", "trending": true } },
+                { "id": "mindfulness", "name": "Mindfulness", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } }
+              ]
+            },
+            {
+              "id": "sleep",
+              "name": "Sleep",
+              "level": 2,
+              "children": [
+                { "id": "insomnia", "name": "Insomnia Solutions", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "sleep-tracking", "name": "Sleep Tracking", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "sleep-hygiene", "name": "Sleep Hygiene", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "low" } },
+                { "id": "sleep-apnea", "name": "Sleep Apnea", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } }
+              ]
+            },
+            {
+              "id": "emotional-wellbeing",
+              "name": "Emotional Wellbeing",
+              "level": 2,
+              "children": [
+                { "id": "depression-support", "name": "Depression Support", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "self-esteem", "name": "Self-Esteem", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "emotional-intelligence", "name": "Emotional Intelligence", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "journaling", "name": "Journaling", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "low", "trending": true } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wealth",
+      "name": "Wealth",
+      "level": 0,
+      "color": "#3b82f6",
+      "icon": "DollarSign",
+      "children": [
+        {
+          "id": "income-generation",
+          "name": "Income Generation",
+          "level": 1,
+          "children": [
+            {
+              "id": "entrepreneurship",
+              "name": "Entrepreneurship",
+              "level": 2,
+              "metadata": {
+                "searchVolumeTier": "high",
+                "competition": "high",
+                "trending": true
+              },
+              "children": [
+                { "id": "solopreneurship", "name": "Solopreneurship", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium", "trending": true } },
+                { "id": "ecommerce", "name": "E-commerce", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "saas-business", "name": "SaaS Business", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "high" } },
+                { "id": "dropshipping", "name": "Dropshipping", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "consulting", "name": "Consulting", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "coaching", "name": "Coaching", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "content-creation", "name": "Content Creation", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high", "trending": true } }
+              ]
+            },
+            {
+              "id": "side-hustles",
+              "name": "Side Hustles",
+              "level": 2,
+              "metadata": {
+                "searchVolumeTier": "high",
+                "competition": "high",
+                "trending": true
+              },
+              "children": [
+                { "id": "freelancing", "name": "Freelancing", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "gig-economy", "name": "Gig Economy", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "passive-income", "name": "Passive Income", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "digital-products", "name": "Digital Products", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "affiliate-marketing", "name": "Affiliate Marketing", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } }
+              ]
+            },
+            {
+              "id": "career",
+              "name": "Career Development",
+              "level": 2,
+              "children": [
+                { "id": "career-change", "name": "Career Change", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "salary-negotiation", "name": "Salary Negotiation", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "low" } },
+                { "id": "remote-work", "name": "Remote Work", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high", "trending": true } },
+                { "id": "professional-skills", "name": "Professional Skills", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "networking", "name": "Professional Networking", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "money-management",
+          "name": "Money Management",
+          "level": 1,
+          "children": [
+            {
+              "id": "personal-finance",
+              "name": "Personal Finance",
+              "level": 2,
+              "metadata": {
+                "searchVolumeTier": "high",
+                "competition": "high"
+              },
+              "children": [
+                { "id": "budgeting", "name": "Budgeting", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "debt-payoff", "name": "Debt Payoff", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "credit-improvement", "name": "Credit Score Improvement", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "savings", "name": "Savings Strategies", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "frugal-living", "name": "Frugal Living", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } }
+              ]
+            },
+            {
+              "id": "investing",
+              "name": "Investing",
+              "level": 2,
+              "children": [
+                { "id": "stock-market", "name": "Stock Market", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "real-estate-investing", "name": "Real Estate Investing", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "crypto-investing", "name": "Cryptocurrency", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "index-funds", "name": "Index Funds", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "dividend-investing", "name": "Dividend Investing", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } }
+              ]
+            },
+            {
+              "id": "retirement",
+              "name": "Retirement Planning",
+              "level": 2,
+              "children": [
+                { "id": "early-retirement", "name": "Early Retirement (FIRE)", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium", "trending": true } },
+                { "id": "401k-planning", "name": "401(k) Planning", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "retirement-income", "name": "Retirement Income", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relationships",
+      "name": "Relationships",
+      "level": 0,
+      "color": "#8b5cf6",
+      "icon": "Users",
+      "children": [
+        {
+          "id": "romantic",
+          "name": "Romantic Relationships",
+          "level": 1,
+          "children": [
+            {
+              "id": "dating",
+              "name": "Dating",
+              "level": 2,
+              "metadata": {
+                "searchVolumeTier": "high",
+                "competition": "high"
+              },
+              "children": [
+                { "id": "online-dating", "name": "Online Dating", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "first-dates", "name": "First Dates", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "dating-after-30", "name": "Dating After 30", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "dating-after-divorce", "name": "Dating After Divorce", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "low" } },
+                { "id": "dating-confidence", "name": "Dating Confidence", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } }
+              ]
+            },
+            {
+              "id": "marriage",
+              "name": "Marriage & Partnership",
+              "level": 2,
+              "children": [
+                { "id": "marriage-counseling", "name": "Marriage Counseling", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "conflict-resolution", "name": "Conflict Resolution", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "intimacy", "name": "Intimacy", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "communication-skills", "name": "Communication Skills", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "marriage-after-kids", "name": "Marriage After Kids", "level": 3, "metadata": { "searchVolumeTier": "low", "competition": "low" } }
+              ]
+            },
+            {
+              "id": "breakups",
+              "name": "Breakups & Divorce",
+              "level": 2,
+              "children": [
+                { "id": "breakup-recovery", "name": "Breakup Recovery", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "divorce-support", "name": "Divorce Support", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "co-parenting", "name": "Co-Parenting", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "low", "trending": true } },
+                { "id": "moving-on", "name": "Moving On", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "family",
+          "name": "Family Relationships",
+          "level": 1,
+          "children": [
+            {
+              "id": "parenting",
+              "name": "Parenting",
+              "level": 2,
+              "metadata": {
+                "searchVolumeTier": "high",
+                "competition": "high"
+              },
+              "children": [
+                { "id": "new-parents", "name": "New Parents", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "toddler-parenting", "name": "Toddler Parenting", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "medium" } },
+                { "id": "teen-parenting", "name": "Teen Parenting", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "single-parenting", "name": "Single Parenting", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "special-needs", "name": "Special Needs Parenting", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "low" } }
+              ]
+            },
+            {
+              "id": "family-dynamics",
+              "name": "Family Dynamics",
+              "level": 2,
+              "children": [
+                { "id": "toxic-family", "name": "Toxic Family Relationships", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "low" } },
+                { "id": "sibling-relationships", "name": "Sibling Relationships", "level": 3, "metadata": { "searchVolumeTier": "low", "competition": "low" } },
+                { "id": "aging-parents", "name": "Caring for Aging Parents", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "blended-families", "name": "Blended Families", "level": 3, "metadata": { "searchVolumeTier": "low", "competition": "low" } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "social",
+          "name": "Social Relationships",
+          "level": 1,
+          "children": [
+            {
+              "id": "friendships",
+              "name": "Friendships",
+              "level": 2,
+              "children": [
+                { "id": "making-friends", "name": "Making Friends as Adult", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "low", "trending": true } },
+                { "id": "maintaining-friendships", "name": "Maintaining Friendships", "level": 3, "metadata": { "searchVolumeTier": "low", "competition": "low" } },
+                { "id": "toxic-friendships", "name": "Toxic Friendships", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "low" } },
+                { "id": "long-distance-friendships", "name": "Long-Distance Friendships", "level": 3, "metadata": { "searchVolumeTier": "low", "competition": "low" } }
+              ]
+            },
+            {
+              "id": "social-skills",
+              "name": "Social Skills",
+              "level": 2,
+              "children": [
+                { "id": "conversation-skills", "name": "Conversation Skills", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "social-anxiety", "name": "Social Anxiety", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } },
+                { "id": "networking-skills", "name": "Networking Skills", "level": 3, "metadata": { "searchVolumeTier": "medium", "competition": "medium" } },
+                { "id": "public-speaking", "name": "Public Speaking", "level": 3, "metadata": { "searchVolumeTier": "high", "competition": "high" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
