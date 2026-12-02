@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useJourneyStore } from '../../../stores/journeyStore'
 import { useFirstVersionPlan } from '../../../hooks/useJourneyHelpers'
 import { stagePath } from '../../../journey/stages'
+import { FIRST_VERSION_TEMPLATE } from '../../../journey/templates'
 import { Button } from '../../ui/Button'
 import { CopyButton } from '../../shared/CopyButton'
 import { InlineLoader } from '../../ui/LoadingStates'
@@ -14,6 +15,7 @@ export function FirstVersionStage() {
   const testResults = useJourneyStore((s) => s.testResults)
   const firstVersionPlan = useJourneyStore((s) => s.firstVersionPlan)
   const setFirstVersionPlan = useJourneyStore((s) => s.setFirstVersionPlan)
+  const aiEnabled = useJourneyStore((s) => s.aiEnabled)
 
   const plan = useFirstVersionPlan()
   const missingEvidence = !interviewSummary.trim() || !testResults.trim()
@@ -45,6 +47,16 @@ export function FirstVersionStage() {
 
       {plan.isRunning ? (
         <InlineLoader text="Drafting your first version plan..." />
+      ) : !aiEnabled ? (
+        <Button
+          variant={firstVersionPlan ? 'secondary' : 'primary'}
+          onClick={() => {
+            if (firstVersionPlan && !window.confirm('Replace your plan with the blank template?')) return
+            setFirstVersionPlan(FIRST_VERSION_TEMPLATE)
+          }}
+        >
+          Use the plan template
+        </Button>
       ) : (
         <Button
           variant={firstVersionPlan ? 'secondary' : 'primary'}

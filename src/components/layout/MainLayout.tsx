@@ -2,6 +2,7 @@ import { Outlet, Link, matchPath, useLocation } from 'react-router-dom'
 import { BarChart3, Map, Sparkles, Menu, X, ChevronRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { getStage, isStageSlug } from '../../journey/stages'
+import { AiToggle } from './AiToggle'
 import clsx from 'clsx'
 
 const navigation = [
@@ -97,7 +98,8 @@ export function MainLayout() {
         </nav>
 
         {/* Footer */}
-        <div className="p-4 border-t border-gray-200">
+        <div className="p-4 border-t border-gray-200 space-y-2">
+          <AiToggle />
           <div className="px-3 py-2 text-xs text-gray-500">
             <p className="font-semibold">Goldmine</p>
             <p className="mt-1">Start your business, step by step</p>

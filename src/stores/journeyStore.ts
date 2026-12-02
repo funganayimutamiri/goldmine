@@ -18,6 +18,9 @@ interface JourneyState extends JourneySnapshot {
   testDeadline: string
   testChannels: string[]
 
+  // Optional AI drafting; everything works without it
+  aiEnabled: boolean
+
   // Metadata
   createdAt: string
   lastSaved: string
@@ -53,6 +56,8 @@ interface JourneyActions {
   toggleSetupItem: (id: string) => void
   setStageDone: (slug: StageSlug, isDone: boolean) => void
 
+  setAiEnabled: (enabled: boolean) => void
+
   // Project management
   setProjectId: (id: string) => void
   syncToServer: (stageIndex: number) => Promise<void>
@@ -86,6 +91,7 @@ const freshState = (): JourneyState => ({
   firstVersionPlan: '',
   setupChecked: [],
   doneStages: [],
+  aiEnabled: false,
   createdAt: new Date().toISOString(),
   lastSaved: new Date().toISOString(),
   sessionId: crypto.randomUUID(),
@@ -172,6 +178,8 @@ export const useJourneyStore = create<JourneyStore>()(
           save({ doneStages: isDone ? [...current, slug] : current.filter((s) => s !== slug) }, 8)
         },
 
+        setAiEnabled: (enabled) => set({ aiEnabled: enabled }),
+
         // ── Server sync ──────────────────────────────────────────
 
         setProjectId: (id) => set({ projectId: id }),
@@ -219,7 +227,8 @@ export const useJourneyStore = create<JourneyStore>()(
         resetJourney: () => {
           if (syncTimer) clearTimeout(syncTimer)
           syncTimer = null
-          set(freshState())
+          // Starting over clears the journey but keeps the AI preference
+          set({ ...freshState(), aiEnabled: get().aiEnabled })
         },
       }
     }),
@@ -251,6 +260,7 @@ export const useJourneyStore = create<JourneyStore>()(
         firstVersionPlan: state.firstVersionPlan,
         setupChecked: state.setupChecked,
         doneStages: state.doneStages,
+        aiEnabled: state.aiEnabled,
         createdAt: state.createdAt,
         lastSaved: state.lastSaved,
         sessionId: state.sessionId,

@@ -1,6 +1,7 @@
 import { useJourneyStore } from '../../../stores/journeyStore'
 import { useGenerateLandingPage } from '../../../hooks/useClaudeAPI'
 import { runAndSave } from '../../../hooks/useJourneyHelpers'
+import { landingPageOutline } from '../../../journey/templates'
 import { Button } from '../../ui/Button'
 import { CopyButton } from '../../shared/CopyButton'
 import { InlineLoader } from '../../ui/LoadingStates'
@@ -12,6 +13,8 @@ export function LandingPageStep() {
   const selectedIdea = useJourneyStore((s) => s.selectedIdea)
   const finalPrompt = useJourneyStore((s) => s.finalPrompt)
   const setFinalPrompt = useJourneyStore((s) => s.setFinalPrompt)
+  const selectedMarket = useJourneyStore((s) => s.selectedMarket)
+  const aiEnabled = useJourneyStore((s) => s.aiEnabled)
 
   const generateMutation = useGenerateLandingPage()
 
@@ -38,22 +41,33 @@ export function LandingPageStep() {
             <div className="flex items-start gap-3">
               <Rocket className="text-green-600 shrink-0 mt-0.5" size={20} />
               <p className="text-sm text-gray-600">
-                Goldmine writes a prompt for Lovable.dev that builds a one-page site for your idea, using
-                the problems you found and a sign-up form to measure interest.
+                {aiEnabled
+                  ? 'Goldmine writes a prompt for Lovable.dev that builds a one-page site for your idea, using the problems you found and a sign-up form to measure interest.'
+                  : 'Start from a standard outline for a one-page site with a sign-up form, filled in with your idea and the problems you found. Paste it into Lovable.dev or any site builder.'}
               </p>
             </div>
           </div>
 
-          <Button
-            onClick={handleGenerate}
-            disabled={generateMutation.isPending || !selectedIdea.trim()}
-            loading={generateMutation.isPending}
-            variant="primary"
-            className="w-full sm:w-auto bg-green-600 hover:bg-green-700"
-          >
-            <Sparkles size={18} className="mr-2 inline" />
-            Write my landing page prompt
-          </Button>
+          {aiEnabled ? (
+            <Button
+              onClick={handleGenerate}
+              disabled={generateMutation.isPending || !selectedIdea.trim()}
+              loading={generateMutation.isPending}
+              variant="primary"
+              className="w-full sm:w-auto bg-green-600 hover:bg-green-700"
+            >
+              <Sparkles size={18} className="mr-2 inline" />
+              Write my landing page prompt
+            </Button>
+          ) : (
+            <Button
+              onClick={() => setFinalPrompt(landingPageOutline(selectedMarket, selectedIdea, painPoints))}
+              variant="primary"
+              className="w-full sm:w-auto bg-green-600 hover:bg-green-700"
+            >
+              Use the standard page outline
+            </Button>
+          )}
 
           {generateMutation.isError && (
             <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-sm text-red-700">
@@ -69,22 +83,27 @@ export function LandingPageStep() {
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div className="flex items-center">
                 <Check className="text-green-600 mr-2" size={24} />
-                <h4 className="text-lg font-bold text-gray-900">Landing page prompt ready</h4>
+                <h4 className="text-lg font-bold text-gray-900">Your landing page prompt</h4>
               </div>
               <div className="flex items-center gap-2">
                 <CopyButton
                   text={finalPrompt}
                   className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700"
                 />
-                <Button size="sm" variant="ghost" icon={<RotateCcw size={14} />} onClick={handleGenerate}>
-                  Rewrite
-                </Button>
+                {aiEnabled && (
+                  <Button size="sm" variant="ghost" icon={<RotateCcw size={14} />} onClick={handleGenerate}>
+                    Rewrite
+                  </Button>
+                )}
               </div>
             </div>
 
-            <div className="bg-white p-4 rounded-lg max-h-96 overflow-y-auto border border-green-300">
-              <pre className="text-sm text-gray-800 whitespace-pre-wrap">{finalPrompt}</pre>
-            </div>
+            <textarea
+              aria-label="Landing page prompt"
+              value={finalPrompt}
+              onChange={(e) => setFinalPrompt(e.target.value)}
+              className="textarea-field h-80 text-sm bg-white border-green-300"
+            />
           </div>
 
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">

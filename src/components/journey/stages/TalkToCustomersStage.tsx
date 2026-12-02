@@ -1,5 +1,6 @@
 import { useJourneyStore } from '../../../stores/journeyStore'
 import { useInterviewScript, useInterviewSummary } from '../../../hooks/useJourneyHelpers'
+import { TAKEAWAYS_PLACEHOLDER, conversationGuide } from '../../../journey/templates'
 import { Button } from '../../ui/Button'
 import { CopyButton } from '../../shared/CopyButton'
 import { InlineLoader } from '../../ui/LoadingStates'
@@ -15,6 +16,7 @@ export function TalkToCustomersStage() {
   const setInterviewScript = useJourneyStore((s) => s.setInterviewScript)
   const setInterviewNotes = useJourneyStore((s) => s.setInterviewNotes)
   const setInterviewSummary = useJourneyStore((s) => s.setInterviewSummary)
+  const aiEnabled = useJourneyStore((s) => s.aiEnabled)
 
   const script = useInterviewScript()
   const summary = useInterviewSummary()
@@ -37,12 +39,22 @@ export function TalkToCustomersStage() {
         </p>
         {script.isRunning ? (
           <InlineLoader text="Writing your conversation guide..." />
-        ) : (
+        ) : aiEnabled ? (
           <Button
             variant={interviewScript ? 'secondary' : 'primary'}
             onClick={() => script.run({ market: selectedMarket, idea: selectedIdea, painPoints })}
           >
             {interviewScript ? 'Rewrite my guide' : 'Write my conversation guide'}
+          </Button>
+        ) : (
+          <Button
+            variant={interviewScript ? 'secondary' : 'primary'}
+            onClick={() => {
+              if (interviewScript && !window.confirm('Replace your guide with the standard one?')) return
+              setInterviewScript(conversationGuide(selectedMarket, selectedIdea))
+            }}
+          >
+            Use the standard guide
           </Button>
         )}
         {interviewScript && (
@@ -90,10 +102,19 @@ export function TalkToCustomersStage() {
           3. What did people really say?
         </h3>
         <p className="text-sm text-gray-600">
-          Separates real interest (time or money already spent) from people being polite, and
-          suggests whether to keep going.
+          Separate real interest (time or money already spent) from people being polite, and decide
+          whether to keep going.
         </p>
-        {summary.isRunning ? (
+        {!aiEnabled && !summary.isRunning && (
+          <textarea
+            aria-label="Summary of your conversations"
+            value={interviewSummary}
+            onChange={(e) => setInterviewSummary(e.target.value)}
+            className="textarea-field h-56 text-sm"
+            placeholder={TAKEAWAYS_PLACEHOLDER}
+          />
+        )}
+        {!aiEnabled ? null : summary.isRunning ? (
           <InlineLoader text="Reading your notes..." />
         ) : (
           <Button
@@ -104,7 +125,7 @@ export function TalkToCustomersStage() {
             {interviewSummary ? 'Summarise again' : 'Summarise my notes'}
           </Button>
         )}
-        {interviewSummary && (
+        {aiEnabled && interviewSummary && (
           <textarea
             aria-label="Summary of your conversations"
             value={interviewSummary}

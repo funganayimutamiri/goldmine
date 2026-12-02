@@ -16,6 +16,7 @@ export function ProcessDataStep() {
   const painPoints = useJourneyStore((s) => s.painPoints)
   const businessIdeas = useJourneyStore((s) => s.businessIdeas)
   const selectedIdea = useJourneyStore((s) => s.selectedIdea)
+  const aiEnabled = useJourneyStore((s) => s.aiEnabled)
   const setOwnIdea = useJourneyStore((s) => s.setOwnIdea)
   const setPainPoints = useJourneyStore((s) => s.setPainPoints)
   const setBusinessIdeas = useJourneyStore((s) => s.setBusinessIdeas)
@@ -83,6 +84,8 @@ export function ProcessDataStep() {
         </div>
       )}
 
+      {aiEnabled && (
+        <>
       {/* Pain points */}
       {extractMutation.isPending && (
         <div className="space-y-4">
@@ -221,6 +224,52 @@ export function ProcessDataStep() {
         </div>
       )}
 
+        </>
+      )}
+
+      {/* Without AI drafting: write the problems and ideas yourself */}
+      {!aiEnabled && (
+        <div className="space-y-4">
+          <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-3 text-sm text-gray-700">
+            Write down the problems from your notes, then list a few ideas that solve them. If you'd
+            like Goldmine to draft these, turn on AI drafting in the sidebar.
+          </div>
+          {researchNotes.trim() && (
+            <details className="bg-gray-50 rounded-lg p-3">
+              <summary className="text-sm font-medium text-gray-700 cursor-pointer">Your research notes</summary>
+              <pre className="mt-2 text-sm text-gray-700 whitespace-pre-wrap wrap-break-word max-h-64 overflow-y-auto">
+                {researchNotes}
+              </pre>
+            </details>
+          )}
+          <div>
+            <label htmlFor="manualPainPoints" className="block text-sm font-medium text-gray-700 mb-1">
+              Problems you found
+            </label>
+            <textarea
+              id="manualPainPoints"
+              value={painPoints}
+              onChange={(e) => setPainPoints(e.target.value)}
+              className="textarea-field h-40 text-sm"
+              placeholder={'One problem per line, for example:\nMeal plans fall apart midweek when schedules change\nMeal kits are sized for two adults, not families'}
+            />
+          </div>
+          <div>
+            <label htmlFor="manualIdeas" className="block text-sm font-medium text-gray-700 mb-1">
+              Your business ideas
+            </label>
+            <p className="text-xs text-gray-500 mb-1">Leave a blank line between ideas, then choose one below.</p>
+            <textarea
+              id="manualIdeas"
+              value={businessIdeas}
+              onChange={(e) => setBusinessIdeas(e.target.value)}
+              className="textarea-field h-40 text-sm"
+              placeholder={'Meal plans built around rotating shifts\n\nA family-sized meal kit you can pause any week'}
+            />
+          </div>
+        </div>
+      )}
+
       {businessIdeas && !generateMutation.isPending && (
         <div className="space-y-4">
           <div className="bg-linear-to-r from-purple-50 to-indigo-50 border-2 border-purple-500 rounded-lg p-3 sm:p-4">
@@ -236,15 +285,17 @@ export function ProcessDataStep() {
               </div>
               <div className="flex items-center gap-3 self-end sm:self-auto">
                 <CopyButton text={businessIdeas} />
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  icon={<RotateCcw size={14} />}
-                  onClick={handleGenerateIdeas}
-                  disabled={busy}
-                >
-                  Regenerate ideas
-                </Button>
+                {aiEnabled && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    icon={<RotateCcw size={14} />}
+                    onClick={handleGenerateIdeas}
+                    disabled={busy}
+                  >
+                    Regenerate ideas
+                  </Button>
+                )}
               </div>
             </div>
           </div>

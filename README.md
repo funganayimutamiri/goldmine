@@ -11,16 +11,31 @@ A home page shows nine stages as a checklist. People start wherever fits them (n
 1. **Find an idea** – browse 150+ niches across Health, Wealth and Relationships, as lists, search or a mind map
 2. **Check demand** – guided checks with free tools (Google Trends, search ads, Amazon, forums, free library market reports)
 3. **Research customers** – where to look and what to look for, with your notes collected in one place
-4. **Shape your idea** – extract pain points from your notes, generate business ideas, or use your own idea
-5. **Talk to customers** – a tailored conversation guide, your notes, and a summary that separates real interest from politeness
-6. **Test demand cheaply** – set a target, generate a landing page prompt, pick where to share it, record what happened
+4. **Shape your idea** – write down the problems from your notes and the ideas that solve them, or use your own idea
+5. **Talk to customers** – a conversation guide, your notes, and your takeaways: real interest versus politeness
+6. **Test demand cheaply** – set a target, a landing page outline, pick where to share it, record what happened
 7. **Plan a first version** – the smallest sellable version, rough costs and a starting price
 8. **Set up the business** – a UK checklist (registration, tax basics, Making Tax Digital, insurance, data protection) with links to GOV.UK
 9. **Find support & funding** – hand-checked free help, grants and loans across the UK, with Sheffield and South Yorkshire in depth
 
 Stage 8 and 9 content lives in `src/data/ukSetup.ts` and `src/data/supportSchemes.ts`. Every entry has a source link, a "last checked" date and a "re-check by" date; the app flags entries past their re-check date.
 
-Also included: a **cost dashboard** (Claude API spend by model and cache savings) and a **pipeline runner** (the research flow as a resumable DAG with live progress over SSE).
+### AI drafting is optional
+
+Everything above works without any AI model: the journey, progress, checklists and directory are plain code, and stages 4–7 offer fixed templates and manual entry. An **AI drafting** switch in the sidebar (off by default) adds suggestions: pulling problems out of notes, suggesting ideas, a tailored conversation guide and summary, a landing page prompt and a first-version plan. AI never decides an obligation, a deadline or an eligibility result.
+
+The AI step happens to use the Claude API today, but it doesn't have to: every call goes through one backend endpoint (`backend/services/llm.py`), so the model can be swapped for another provider or removed.
+
+Also included: a **cost dashboard** (AI spend by model and cache savings) and a **pipeline runner** (the research flow as a resumable DAG with live progress over SSE).
+
+## Roadmap: an explainable rules engine
+
+The next major piece is a deterministic rules engine, written in plain TypeScript with no AI involved, that takes a founder's profile and an "as of" date and works out:
+
+- **Obligations:** what they must do and by when (Self Assessment registration, Making Tax Digital start date, the VAT threshold test, Corporation Tax, data protection fee, employers' liability)
+- **Support eligibility:** eligible, not eligible or unknown for each scheme, with the reasons
+
+Every answer will come with an explanation trace citing the official source. The hard parts are rules that change on fixed dates (answering "as of" any date, using 6 April tax years and look-back rules), conflicting and overlapping rules (announced versus in force, national versus local, exemptions), incomplete information (saying "unknown" and asking the most useful next question), and proving correctness with golden scenarios from official guidance and property-based tests.
 
 ## Tech stack
 
