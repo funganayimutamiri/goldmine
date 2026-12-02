@@ -89,7 +89,6 @@ export function SupportStage() {
                 Visit website
                 <ExternalLink size={12} />
               </a>
-              {scheme.contact && <span className="text-sm text-gray-600">{scheme.contact}</span>}
             </div>
           </li>
         ))}

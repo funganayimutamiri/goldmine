@@ -56,3 +56,16 @@ describe('support schemes', () => {
     }
   })
 })
+
+describe('no contact details in data files', () => {
+  // Phone numbers and email addresses are left out on purpose: people find them on the
+  // provider's own page, and the data stays free of anything that looks like personal data
+  const phone = /\b0\d{2,4}[ -]?\d{2,4}[ -]?\d{2,4}\b/
+  const email = /[\w.+-]+@[\w-]+\.[\w.]+/
+
+  it('has no phone numbers or email addresses', () => {
+    const text = JSON.stringify([SUPPORT_SCHEMES, UK_SETUP])
+    expect(text).not.toMatch(phone)
+    expect(text).not.toMatch(email)
+  })
+})

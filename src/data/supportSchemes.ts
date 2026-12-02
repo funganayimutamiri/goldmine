@@ -23,7 +23,6 @@ export interface SupportScheme {
   area: SchemeArea
   note?: string
   url: string
-  contact?: string
   lastChecked: string
   reviewBy: string
 }
@@ -138,7 +137,6 @@ export const SUPPORT_SCHEMES: SupportScheme[] = [
     eligibility: 'Businesses and people starting one in England.',
     area: 'England',
     url: 'https://www.gov.uk/get-business-support',
-    contact: '0800 998 1098 (Monday to Friday, 9am to 6pm)',
     lastChecked: '2026-11-30',
     reviewBy: '2027-11-30',
   },
@@ -216,7 +214,6 @@ export const SUPPORT_SCHEMES: SupportScheme[] = [
     area: 'South Yorkshire',
     note: LGF_NOTE,
     url: 'https://launchpadsouthyorkshire.co.uk/',
-    contact: '0800 952 0002',
     lastChecked: '2026-11-30',
     reviewBy: '2027-03-31',
   },
@@ -229,9 +226,8 @@ export const SUPPORT_SCHEMES: SupportScheme[] = [
       'Free start-up and growth advisers, workshops, and Tech Scale-Up Advisors for tech start-ups.',
     eligibility: 'People starting or running a business in Sheffield.',
     area: 'Sheffield',
-    note: `${LGF_NOTE} The phone line is not staffed some weeks, so email if you can't get through.`,
+    note: LGF_NOTE,
     url: 'https://welcometosheffield.co.uk/business/help-for-local-businesses/start-or-grow-a-business/',
-    contact: '0114 224 5000 (10am to 4pm, Monday to Friday), businesssheffield@sheffield.gov.uk',
     lastChecked: '2026-11-30',
     reviewBy: '2027-03-31',
   },
@@ -245,7 +241,6 @@ export const SUPPORT_SCHEMES: SupportScheme[] = [
     area: 'South Yorkshire',
     note: LGF_NOTE,
     url: 'https://business.southyorkshire-ca.gov.uk/',
-    contact: '03330 00 00 39, growthhub@southyorkshire-ca.gov.uk',
     lastChecked: '2026-11-30',
     reviewBy: '2027-03-31',
   },
@@ -261,7 +256,6 @@ export const SUPPORT_SCHEMES: SupportScheme[] = [
     area: 'South Yorkshire',
     note: 'May have a deadline at the end of December 2026. Check before applying.',
     url: 'https://www.sycf.org.uk/apply/search-our-grants/swef',
-    contact: 'cjohn@sycf.org.uk, 0114 242 4857',
     lastChecked: '2026-11-30',
     reviewBy: '2026-12-31',
   },
@@ -276,7 +270,6 @@ export const SUPPORT_SCHEMES: SupportScheme[] = [
     area: 'Sheffield',
     note: 'Based at Central Library, which is due to be refurbished, so services may move. Check before you visit.',
     url: 'https://www.sheffield.gov.uk/libraries-archives/business-intellectual-property-centre',
-    contact: 'bipcsheffield@sheffield.gov.uk',
     lastChecked: '2026-11-30',
     reviewBy: '2027-03-31',
   },
@@ -328,7 +321,6 @@ export const SUPPORT_SCHEMES: SupportScheme[] = [
       'Sheffield Hallam students and graduates (support for up to 5 years; free space within 3 years of graduating).',
     area: 'Sheffield',
     url: 'https://www.shu.ac.uk/careers/enterprise',
-    contact: 'enterprise@shu.ac.uk',
     lastChecked: '2026-11-30',
     reviewBy: '2027-11-30',
   },
@@ -368,7 +360,6 @@ export const SUPPORT_SCHEMES: SupportScheme[] = [
     area: 'Doncaster',
     note: LGF_NOTE,
     url: 'https://www.businessdoncaster.co.uk/business-support/business-start-up/',
-    contact: '01302 735555 (option 3), launchpad@doncaster.gov.uk',
     lastChecked: '2026-11-30',
     reviewBy: '2027-03-31',
   },
@@ -395,7 +386,6 @@ export const SUPPORT_SCHEMES: SupportScheme[] = [
     area: 'Barnsley',
     note: LGF_NOTE,
     url: 'https://enterprisingbarnsley.co.uk/programmes/launchpad',
-    contact: 'investment@barnsley.gov.uk',
     lastChecked: '2026-11-30',
     reviewBy: '2027-03-31',
   },
